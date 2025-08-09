@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คำร้องขอโอนย้ายสาขาวิชาต่างคณะ (มจท. 16)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap');
+
+        :root {
+            --maejos-green: #1a4f1e;
+            --accent-green: #38c172;
+            --background-color: #f0fff0;
+            --card-bg-color: #ffffff;
+            --text-color: #2c3e50;
+            --border-color: #a9a9a9;
+            --input-focus-color: #38c172;
+            --error-color: #e74c3c;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .form-wrapper {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        .logo-container {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            background-color: var(--card-bg-color);
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 10;
+        }
+
+        .logo-container img {
+            height: 60px;
+            width: auto;
+        }
+
+        .form-container {
+            background-color: var(--card-bg-color);
+            padding: 50px 40px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        h2 {
+            color: var(--maejos-green);
+            text-align: center;
+            font-size: 2.2em;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        h3 {
+            color: var(--text-color);
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+
+        .divider {
+            height: 3px;
+            background: linear-gradient(to right, var(--maejos-green), var(--accent-green));
+            width: 100px;
+            margin: 0 auto 40px;
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background-color: #f9f9f9;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--maejos-green);
+            border-left: 5px solid var(--accent-green);
+            padding-left: 15px;
+            margin: -20px -20px 20px;
+            background-color: #e8f5e9;
+            border-radius: 8px 8px 0 0;
+            padding: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+            color: var(--text-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: 'Sarabun', sans-serif;
+            background-color: #fcfcfc;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .form-control::placeholder {
+            color: #b0b0b0;
+        }
+
+        .form-control:focus {
+            border-color: var(--input-focus-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(56, 193, 114, 0.25);
+        }
+
+        .form-control:invalid:not(:placeholder-shown) {
+            border-color: var(--error-color);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin-top: 5px;
+        }
+
+        .radio-group label {
+            font-weight: 400;
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            accent-color: var(--maejos-green);
+        }
+
+        .error-message {
+            color: var(--error-color);
+            font-size: 0.9em;
+            margin-top: 5px;
+            display: none;
+        }
+
+        button {
+            background-color: var(--maejos-green);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            font-family: 'Sarabun', sans-serif;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+        
+        .notes-section {
+            background-color: #f0fff0;
+            border-left: 5px solid var(--maejos-green);
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 8px;
+        }
+
+        .notes-section h4 {
+            font-size: 1.2em;
+            color: var(--maejos-green);
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .notes-section ul {
+            list-style-type: '• ';
+            padding-left: 25px;
+            margin: 0;
+        }
+
+        .notes-section ul li {
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .notes-section strong {
+            color: var(--maejos-green);
+        }
+        
+        select.form-control {
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M287%20177.3l-13.8-13.8L146.2%20275.3%2018.8%20163.5%205%20177.3%20146.2%20292.4z%22%2F%3E%3Cpath%20fill%3D%22%23000000%22%20d%3D%22M146.2%200L5%20115.1l13.8%2013.8%20127.4-111.8%20127.4%20111.8%2013.8-13.8z%22%2F%3E%3C%2Fsvg%3E');
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            background-size: 12px;
+            padding-right: 30px;
+        }
+    </style>
+</head>
+<body>
+<div class="form-wrapper">
+    <div class="logo-container">
+        <img src="https://upload.wikimedia.org/wikipedia/th/thumb/b/b7/MJU_LOGO.svg/1200px-MJU_LOGO.svg.png" alt=" โลโก้ ">
+    </div>
+
+    <div class="form-container">
+        <h2>คำร้องขอโอนย้ายสาขาวิชาต่างคณะ</h2>
+        <h3>สำหรับหลักสูตร 4 ปี และ 4 ปีเทียบเข้าเรียน (2 ปี)</h3>
+        <div class="divider"></div>
+
+        <form id="transferForm">
+            <div class="form-section">
+                <div class="section-title">ข้อมูลนักศึกษา</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="studentName">ชื่อ-นามสกุล</label>
+                        <input type="text" id="studentName" class="form-control" placeholder="กรอกชื่อ-นามสกุล" pattern="[a-zA-Z\u0E00-\u0E7F]+\s[a-zA-Z\u0E00-\u0E7F]+" required>
+                        <span id="nameError" class="error-message">กรุณากรอกชื่อและนามสกุลเป็นภาษาไทยหรืออังกฤษ และเว้นวรรคให้ถูกต้อง</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="studentId">รหัสนักศึกษา</label>
+                        <input type="text" id="studentId" class="form-control" placeholder="กรอกรหัสนักศึกษา 10 หลัก" pattern="[0-9]{10}" maxlength="10" required>
+                        <span id="studentIdError" class="error-message">รหัสนักศึกษาต้องเป็นตัวเลข 10 หลัก</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">โทรศัพท์มือถือ</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="กรอกเบอร์โทรศัพท์ 10 หลัก" pattern="[0-9]{10}" maxlength="10" required>
+                        <span id="phoneError" class="error-message">เบอร์โทรศัพท์ต้องเป็นตัวเลข 10 หลัก</span>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>หลักสูตร</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="courseType" value="4year" required> 4 ปี</label>
+                            <label><input type="radio" name="courseType" value="4year-2year"> 4 ปีเทียบเข้าเรียน (2 ปี)</label>
+                        </div>
+                        <span id="courseTypeError" class="error-message">กรุณาเลือกหลักสูตร</span>
+                    </div>
+                    <div class="form-group">
+                        <label>ระบบ</label>
+                        <div class="radio-group">
+                            <label><input type="radio" name="programType" value="ปกติ" required> ภาคปกติ</label>
+                            <label><input type="radio" name="programType" value="สมทบ"> ภาคสมทบ</label>
+                        </div>
+                        <span id="programTypeError" class="error-message">กรุณาเลือกระบบ</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-title">รายละเอียดการโอนย้าย</div>
+                <div class="form-group">
+                    <label for="currentFaculty">คณะเดิม</label>
+                    <select id="currentFaculty" class="form-control" required>
+                        <option value="">เลือกคณะ...</option>
+                    </select>
+                    <span id="currentFacultyError" class="error-message">กรุณาเลือกคณะเดิม</span>
+                </div>
+                <div class="form-group">
+                    <label for="currentMajor">สาขาวิชาเดิม</label>
+                    <select id="currentMajor" class="form-control" required disabled>
+                        <option value="">เลือกสาขาวิชา...</option>
+                    </select>
+                    <span id="currentMajorError" class="error-message">กรุณาเลือกสาขาวิชาเดิม</span>
+                </div>
+                <div class="form-group">
+                    <label for="newFaculty">คณะใหม่</label>
+                    <select id="newFaculty" class="form-control" required>
+                        <option value="">เลือกคณะ...</option>
+                    </select>
+                    <span id="newFacultyError" class="error-message">กรุณาเลือกคณะใหม่</span>
+                </div>
+                <div class="form-group">
+                    <label for="newMajor">สาขาวิชาที่ประสงค์จะโอนย้าย</label>
+                    <select id="newMajor" class="form-control" required disabled>
+                        <option value="">เลือกสาขาวิชา...</option>
+                    </select>
+                    <span id="newMajorError" class="error-message">กรุณาเลือกสาขาวิชาที่ต้องการโอนย้าย</span>
+                </div>
+                <div class="form-group">
+                    <label for="reason">เหตุผลที่ขอโอนย้าย</label>
+                    <textarea id="reason" class="form-control" rows="3" placeholder="โปรดระบุเหตุผลที่ต้องการโอนย้ายอย่างละเอียด" required></textarea>
+                    <span id="reasonError" class="error-message">กรุณากรอกเหตุผลที่ขอโอนย้าย</span>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <div class="section-title">คุณสมบัติ</div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="academicPeriod">จำนวนภาคเรียนที่ศึกษามาแล้ว (ภาคเรียนปกติ)</label>
+                        <input type="number" id="academicPeriod" class="form-control" placeholder="เช่น 2" min="1" required>
+                        <span id="academicPeriodError" class="error-message">กรุณากรอกจำนวนภาคเรียนที่ถูกต้อง</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="creditUnits">หน่วยกิตสะสม</label>
+                        <input type="number" id="creditUnits" class="form-control" placeholder="เช่น 30.5" step="0.1" required>
+                        <span id="creditUnitsError" class="error-message">กรุณากรอกหน่วยกิตสะสม</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="gpa">แต้มระดับคะแนนเฉลี่ยสะสม (GPA)</label>
+                        <input type="number" id="gpa" class="form-control" placeholder="เช่น 2.50" step="0.01" min="0" max="4" required>
+                        <span id="gpaError" class="error-message">GPA ต้องไม่น้อยกว่า 2.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit">ส่งคำร้อง</button>
+        </form>
+
+        <div class="notes-section">
+            <h4>ข้อควรรู้สำหรับการโอนย้ายสาขาวิชา</h4>
+            <ul>
+                <li>การโอนย้ายสาขาวิชา ทั้งภายในคณะและต่างคณะ สามารถทำได้ **เพียงครั้งเดียวเท่านั้น**</li>
+                <li>การยื่นคำร้องที่ได้รับการอนุมัติแล้ว จะต้องยื่นที่สำนักบริหารและพัฒนาวิชาการ **ก่อนเปิดภาคเรียนปกติที่ขอโอนย้ายไม่น้อยกว่า 4 สัปดาห์**</li>
+                <li>นักศึกษาที่โอนย้ายสาขาวิชาต่างคณะ จะต้องมีระยะเวลาศึกษาในสาขาวิชาที่ย้ายเข้ามาใหม่ก่อนจบการศึกษา ดังนี้:
+                    <ul>
+                        <li>**หลักสูตร 4 ปีเทียบเข้าเรียน (2 ปี)** ต้องศึกษาในสาขาใหม่ไม่น้อยกว่า **2 ภาคการศึกษาปกติ**</li>
+                        <li>**หลักสูตร 4 ปี** ต้องศึกษาในสาขาใหม่ไม่น้อยกว่า **4 ภาคการศึกษาปกติ**</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    const facultiesAndMajors = {
+        "คณะผลิตกรรมการเกษตร": [
+            "สาขาวิชาเกษตรศาสตร์ (อารักขาพืช)",
+            "สาขาวิชาเกษตรเคมี",
+            "สาขาวิชาเกษตรศาสตร์ (ปฐพีศาสตร์)",
+            "สาขาวิชาการพัฒนาส่งเสริมและนิเทศศาสตร์เกษตร",
+            "สาขาวิชาเกษตรศาสตร์ (วิทยาการสมุนไพร)"
+        ],
+        "คณะวิศวกรรมและอุตสาหกรรมเกษตร": [
+            "สาขาวิชาวิศวกรรมเกษตร",
+            "สาขาวิชาวิศวกรรมอาหาร",
+            "สาขาวิชาวิทยาศาสตร์และเทคโนโลยีการอาหาร",
+            "สาขาวิชาเทคโนโลยีหลังการเก็บเกี่ยว",
+            "สาขาวิชาเทคโนโลยียางและพอลิเมอร์"
+        ],
+        "คณะวิทยาศาสตร์": [
+            "สาขาวิชาวิทยาการคอมพิวเตอร์",
+            "สาขาวิชาเคมี",
+            "สาขาวิชาสถิติ",
+            "สาขาวิชาคณิตศาสตร์",
+            "สาขาวิชาฟิสิกส์ประยุกต์"
+        ],
+        "วิทยาลัยบริหารศาสตร์": [
+            "สาขาวิชาการบริหารท้องถิ่น",
+            "สาขาวิชาระบบสารสนเทศทางธุรกิจ",
+            "สาขาวิชาการเงิน",
+            "สาขาวิชาการตลาด",
+            "สาขาวิชาการบัญชี"
+        ],
+        "คณะบริหารธุรกิจ": [
+            "สาขาวิชาการตลาด",
+            "สาขาวิชาการบัญชี",
+            "สาขาวิชาการจัดการ"
+        ],
+        "คณะพัฒนาการท่องเที่ยว": [
+            "สาขาวิชาพัฒนาการท่องเที่ยว",
+            "สาขาวิชาการจัดการธุรกิจท่องเที่ยว"
+        ],
+        "คณะเทคโนโลยีการประมงและทรัพยากรทางน้ำ": [
+            "สาขาวิชาการประมง",
+            "สาขาวิชานวัตกรรมการจัดการธุรกิจประมง"
+        ],
+        "คณะเศรษฐศาสตร์": [
+            "สาขาวิชาเศรษฐศาสตร์สหกรณ์",
+            "สาขาวิชาเศรษฐศาสตร์เกษตร"
+        ],
+        "คณะศิลปศาสตร์": [
+            "สาขาวิชานิเทศศาสตร์บูรณาการ",
+            "สาขาวิชาภาษาอังกฤษ"
+        ],
+        "วิทยาลัยพลังงานทดแทน": [
+            "สาขาวิชาวิศวกรรมพลังงาน"
+        ],
+        "คณะสารสนเทศและการสื่อสาร": [
+            "สาขาวิชาการสื่อสารสื่อใหม่"
+        ],
+        "คณะสถาปัตยกรรมศาสตร์และการออกแบบสิ่งแวดล้อม": [
+            "สาขาวิชาสถาปัตยกรรม",
+            "สาขาวิชาภูมิสถาปัตยกรรม"
+        ],
+        "คณะสัตวศาสตร์และเทคโนโลยี": [
+            "สาขาวิชาสัตวศาสตร์"
+        ],
+        "คณะพยาบาลศาสตร์": [
+            "สาขาวิชาพยาบาลศาสตร์"
+        ],
+        "คณะสัตวแพทยศาสตร์": [
+            "สาขาวิชาสัตวแพทยศาสตร์"
+        ]
+    };
+
+    function populateFaculties(selectId) {
+        const selectElement = document.getElementById(selectId);
+        for (const faculty in facultiesAndMajors) {
+            const option = document.createElement('option');
+            option.value = faculty;
+            option.textContent = faculty;
+            selectElement.appendChild(option);
+        }
+    }
+
+    function populateMajors(selectId, facultyName) {
+        const selectElement = document.getElementById(selectId);
+        selectElement.innerHTML = '<option value="">เลือกสาขาวิชา...</option>';
+        if (facultyName && facultiesAndMajors[facultyName]) {
+            facultiesAndMajors[facultyName].forEach(major => {
+                const option = document.createElement('option');
+                option.value = major;
+                option.textContent = major;
+                selectElement.appendChild(option);
+            });
+            selectElement.disabled = false;
+        } else {
+            selectElement.disabled = true;
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        populateFaculties('currentFaculty');
+        populateFaculties('newFaculty');
+
+        document.getElementById('currentFaculty').addEventListener('change', (e) => {
+            populateMajors('currentMajor', e.target.value);
+            document.getElementById('currentMajor').value = '';
+        });
+
+        document.getElementById('newFaculty').addEventListener('change', (e) => {
+            populateMajors('newMajor', e.target.value);
+            document.getElementById('newMajor').value = '';
+        });
+    });
+
+    document.getElementById('transferForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        document.querySelectorAll('.error-message').forEach(el => el.style.display = 'none');
+        document.querySelectorAll('.form-control').forEach(el => el.style.borderColor = 'var(--border-color)');
+
+        let isValid = true;
+        const form = event.target;
+
+        const inputs = ['studentName', 'studentId', 'phone', 'reason', 'academicPeriod', 'creditUnits', 'gpa'];
+        inputs.forEach(id => {
+            const input = document.getElementById(id);
+            if (!input.checkValidity()) {
+                document.getElementById(id + 'Error').style.display = 'block';
+                input.style.borderColor = 'var(--error-color)';
+                isValid = false;
+            }
+        });
+        
+        const gpa = parseFloat(form.gpa.value);
+        if (gpa < 2.00) {
+            document.getElementById('gpaError').textContent = 'GPA ต้องไม่น้อยกว่า 2.00';
+            document.getElementById('gpaError').style.display = 'block';
+            document.getElementById('gpa').style.borderColor = 'var(--error-color)';
+            isValid = false;
+        }
+
+        const courseType = document.querySelector('input[name="courseType"]:checked');
+        const programType = document.querySelector('input[name="programType"]:checked');
+        if (!courseType) {
+            document.getElementById('courseTypeError').style.display = 'block';
+            isValid = false;
+        }
+        if (!programType) {
+            document.getElementById('programTypeError').style.display = 'block';
+            isValid = false;
+        }
+
+        const selects = ['currentFaculty', 'currentMajor', 'newFaculty', 'newMajor'];
+        selects.forEach(id => {
+            const select = document.getElementById(id);
+            if (select.value === '') {
+                document.getElementById(id + 'Error').style.display = 'block';
+                select.style.borderColor = 'var(--error-color)';
+                isValid = false;
+            }
+        });
+
+        if (courseType && isValid) {
+            const academicPeriod = parseFloat(form.academicPeriod.value);
+            const creditUnits = parseFloat(form.creditUnits.value);
+            if (courseType.value === '4year-2year') {
+                if (academicPeriod < 1) {
+                    document.getElementById('academicPeriodError').textContent = 'หลักสูตรนี้ต้องศึกษามาแล้วไม่น้อยกว่า 1 ภาคการศึกษาปกติ';
+                    document.getElementById('academicPeriodError').style.display = 'block';
+                    document.getElementById('academicPeriod').style.borderColor = 'var(--error-color)';
+                    isValid = false;
+                }
+                if (creditUnits < 18) {
+                    document.getElementById('creditUnitsError').textContent = 'ต้องมีหน่วยกิตสะสมไม่น้อยกว่า 18 หน่วยกิต';
+                    document.getElementById('creditUnitsError').style.display = 'block';
+                    document.getElementById('creditUnits').style.borderColor = 'var(--error-color)';
+                    isValid = false;
+                }
+            } else if (courseType.value === '4year') {
+                if (academicPeriod < 2) {
+                    document.getElementById('academicPeriodError').textContent = 'หลักสูตรนี้ต้องศึกษามาแล้วไม่น้อยกว่า 2 ภาคการศึกษาปกติ';
+                    document.getElementById('academicPeriodError').style.display = 'block';
+                    document.getElementById('academicPeriod').style.borderColor = 'var(--error-color)';
+                    isValid = false;
+                }
+                if (creditUnits < 30) {
+                    document.getElementById('creditUnitsError').textContent = 'ต้องมีหน่วยกิตสะสมไม่น้อยกว่า 30 หน่วยกิต';
+                    document.getElementById('creditUnitsError').style.display = 'block';
+                    document.getElementById('creditUnits').style.borderColor = 'var(--error-color)';
+                    isValid = false;
+                }
+            }
+        }
+
+        if (isValid) {
+            alert('คำร้องของคุณผ่านการตรวจสอบเบื้องต้นและพร้อมสำหรับการดำเนินการต่อไป');
+        } else {
+            alert('กรุณาตรวจสอบข้อมูลที่กรอกให้ถูกต้องและครบถ้วน');
+        }
+    });
+</script>
+</body>
+</html>
